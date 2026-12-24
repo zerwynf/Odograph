@@ -30,6 +30,16 @@ npm run build    # tsc -b && vite build
 | `src/lib/useVehicleForm.ts` | The shared create-a-vehicle form, including the year → make → model → engine cascade. |
 | `src/components/` | One file per region of the design. |
 
+## Installable app (PWA)
+
+`public/manifest.webmanifest` and the icons make the site installable. The
+service worker is `pwa/sw.js`; a small plugin in `vite.config.ts` fills in the
+file list and a content hash, and emits it as `dist/sw.js`. Pages load network
+first with the cached copy as the offline fallback, so releases need no manual
+version bump. It is not registered in dev; use `npm run build` and
+`npm run preview` to try it. `styles.css` stays as-is, so Inter still comes from
+Google Fonts and is cached after first use.
+
 State that is derived — occurrences, statuses, counts, cost sums, groups,
 timeline nodes, log rows, progress — is computed per render and never stored,
 so editing the odometer recomputes everything.
